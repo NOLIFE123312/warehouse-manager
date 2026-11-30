@@ -7,3 +7,4 @@ python-dotenv
 qdrant-client
 fastembed
 openai
+psycopg[binary]

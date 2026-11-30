@@ -1,11 +1,18 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
 from sqlalchemy import create_engine, Column, Integer, String
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# check_same_thread=False защищает от ошибок при работе SQLite из разных потоков (FastAPI и asyncio.to_thread)
-engine = create_engine(
-    "sqlite:///warehouse_db.sqlite",
-    connect_args={"check_same_thread": False}
-)
+load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
+
+#  Берем адрес Postgres из .env (если его нет — запасной вариант SQLite)
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///warehouse_db.sqlite")
+
+#  Параметр check_same_thread понимает только SQLite; для Postgres передаем пустой словарь {}
+connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}
+
+engine = create_engine(DATABASE_URL, connect_args=connect_args)
 Base = declarative_base()
 
 
@@ -18,6 +25,5 @@ class Product(Base):
     stock = Column(Integer, default=0)
 
 
-# Создаст таблицу автоматически, какой бы из файлов проекта ни запустился первым
 Base.metadata.create_all(engine)
 Session = sessionmaker(bind=engine)

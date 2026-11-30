@@ -6,6 +6,7 @@
 ![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00)
 ![Qdrant](https://img.shields.io/badge/Qdrant-Vector_DB-DC244C)
 ![Ollama](https://img.shields.io/badge/Ollama-Qwen_2.5-000000)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 
 Бэкенд-система автоматизации складского учёта для HoReCa (кальянного лаунжа), объединяющая REST API, асинхронного Telegram-бота и локальную RAG-систему для подбора миксов строго по актуальным остаткам на складе.
 
@@ -37,7 +38,7 @@
 | Язык и среда | Python 3.12, python-dotenv |
 | Web API | FastAPI, Uvicorn, Pydantic |
 | Telegram-бот | aiogram 3 (FSM, Inline & Reply Keyboards) |
-| База данных | SQLite, SQLAlchemy ORM |
+| База данных | Postgre 16 (с fallback на SQLite), SQLAlchemy ORM, psycorg |
 | RAG & AI | Qdrant (in-memory), FastEmbed (paraphrase-multilingual-MiniLM-L12-v2), Ollama (qwen2.5:3b), OpenAI SDK |
 
 ---
@@ -75,6 +76,7 @@
 ### 1. Предварительные требования
 - Python 3.12
 - Установленная и запущенная [Ollama](https://ollama.com/)
+- PostgreSQL 16
 
 Скачайте локальную языковую модель (выполняется один раз):
 ollama pull qwen2.5:3b
@@ -85,6 +87,7 @@ pip install -r requirements.txt
 ### 3. Настройка окружения
 Создайте файл .env в корне проекта (по образцу .env.example) и укажите токен бота от @BotFather:
 BOT_TOKEN=your_telegram_bot_token_here
+DATABASE_URL=postgresql://postgres:password@localhost:5432/warehouse_db
 ### 4. Запуск сервисов
 Запустите REST API и Telegram-бота в двух отдельных терминалах:
 
@@ -99,5 +102,5 @@ python bot.py
 
 ## Демонстрация работы
 
-![Telegram Bot Demo](assets/bot_demo.png)
-![FastAPI Swagger UI](assets/swagger_demo.png)
+![Telegram Bot Demo](assets/bot_demo.jpg)
+![FastAPI Swagger UI](assets/swagger_demo.jpg)
